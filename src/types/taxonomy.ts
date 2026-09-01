@@ -122,7 +122,7 @@ export const FOOTBALL_DIMENSIONS: Record<DimensionId, DimensionDefinition> = {
   high_pressing: {
     id: 'high_pressing',
     name: 'High Pressing & Disruption',
-    category: 'Attacking & Creation',
+    category: 'Defending & Physicality',
     pillar: 'STYLE',
     description: 'Defending from the front to disrupt opponent build-up in the attacking third.',
     isGoalkeeping: false,
