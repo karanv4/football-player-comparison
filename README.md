@@ -1,6 +1,6 @@
 # Football Player Comparison Engine ⚽📊
 
-An experimental football analytics project focused on footballing identity rather than a single overall rating. The goal is to discover stylistically similar players, explain tactical and statistical differences, and develop evidence-based scouting profiles and player-version histories.
+An experimental, style-first football intelligence project. The ultimate goal is to identify missing tactical capabilities in a dated squad and find suitable players who complement the team's system and existing profiles. Player DNA, stylistic similarity, evidence-based scouting profiles and player-version histories are the foundation; tactical presets, squad analysis, historical benchmarks and recruitment scenarios are the next layers. The proposed first case is historical FC Barcelona with a compatible full-league reference pool.
 
 ## Project status
 
@@ -8,6 +8,7 @@ An experimental football analytics project focused on footballing identity rathe
 
 - [Detailed product and technical roadmap](docs/ROADMAP.md) — revised milestones, learning path and acceptance gates.
 - [Architecture and research design v1](docs/ARCHITECTURE_V1.md) — domain model, data pipeline, comparison mathematics, validation and proposed technology.
+- [Squad intelligence design](docs/SQUAD_INTELLIGENCE.md) — tactical presets, squad composition, missing links, historical benchmarks, candidate searches and evaluation.
 - [Research and data register](docs/RESEARCH_AND_DATA.md) — research papers, source candidates, rights checks and legacy dataset inventory.
 - [Player DNA lesson 1](docs/player_dna_lesson_01.md) — beginner-friendly walkthrough and practice exercises.
 - [Python analytics code](engine/player_dna.py) and [unit tests](tests/test_player_dna.py).

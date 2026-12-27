@@ -1,13 +1,13 @@
 # APEX Football Intelligence — architecture and research design v1
 
-**Revision:** 1.0, 27 December 2026  
+**Revision:** 1.1, 27 December 2026  
 **State:** Proposed architecture for owner review, not a claim of implemented or validated models.  
-**Companions:** [Development roadmap](ROADMAP.md) · [Research and data register](RESEARCH_AND_DATA.md)  
+**Companions:** [Development roadmap](ROADMAP.md) · [Research and data register](RESEARCH_AND_DATA.md) · [Squad intelligence design](SQUAD_INTELLIGENCE.md)  
 **Predecessors:** [Original profile specification](player_profile_spec.md), [archetype weights](archetype_weight_matrix.md), [lesson 1](player_dna_lesson_01.md).
 
 ## 1. Purpose and boundaries
 
-Build an explainable football identity, similarity and scouting research system, progressing eventually to a product. The primary question is **how a player plays**, not who scores the most goals, who is most famous or who plays in the strongest team. Style, role, execution, physicality and context are related but distinct quantities; none is the same as potential. A profile is an observed, time-bound description, not an intrinsic or permanent essence.
+Build explainable football intelligence for tactical squad construction and player recruitment, progressing eventually to a product. The owner's ultimate goal is to identify missing/complementary profiles for a dated squad and manager, at the appropriate level, including comparison to historically successful tactical systems. Individual player analysis is the necessary foundation; see the [squad intelligence design](SQUAD_INTELLIGENCE.md). The primary question is **how a player plays**, not who scores the most goals, who is most famous or who plays in the strongest team. Style, role, execution, physicality and context are related but distinct quantities; none is the same as potential. A profile is an observed, time-bound description, not an intrinsic or permanent essence.
 
 The initial target is an adult, historical, single-competition research prototype with compatible data: player search, style-first retrieval, evidence-based player profiles, and two-player comparisons. Cross-position comparisons are a design requirement, not a claim that all positions are comparable with all data. Goals, assists, overall quality, club reputation, market value, age and predicted potential must not affect default style ranking solely because the variables exist.
 
@@ -16,6 +16,8 @@ Long-term product pillars:
 2. **Similarity:** symmetric style comparison, customizable dimensions, and a separate directional replacement search.
 3. **Scouting:** individual reports, raw evidence, contextual caveats, role mixtures and feature-specific analogues.
 4. **Development:** historical version comparison and, only after appropriate evidence/validation, scenario-based potential analysis.
+5. **Team and tactical intelligence:** phase-specific, time-bound coach/system and squad snapshots, capability demand and role coverage, with explicit observed-vs-intended distinction.
+6. **Recruitment:** identify missing roles, estimate marginal coverage in feasible lineup scenarios, evaluate level separately, historical system benchmarks and evidence-grounded shortlist explanations. Never claim a causal transfer impact from a coverage score.
 
 Not in v1: live feeds, academy scouting of minors, commercial data publication, scores for unobserved movement, definitive player ratings, automatic career forecasts or a deep-learning dependency. Do not claim to eliminate all bias, infer innate ability, or promise a professional scouting level of validity before independent evaluation.
 
@@ -54,6 +56,12 @@ flowchart TD
   F --> G[Shared reference scaling]
   G --> H[Style retrieval and attribute distances]
   G --> I[Role inference and execution models]
+  E --> S[Team and tactical preset versions]
+  I --> T[Squad coverage and scenario assessment]
+  S --> T
+  T --> R[Directional target-role shortlist]
+  H --> R
+  R --> K
   E --> J[Optional context-adjusted models]
   J --> H
   J --> I
@@ -177,6 +185,10 @@ Reports use observed facts and calculated evidence, distinguish qualitative anno
 
 History: compare compatible player windows under versioned reference. Do not infer improvement solely from a changed role, team, season, opponent or overlapping windows. Potential is a different, time-dependent forecasting task: define measurable target(s), longitudinal/temporal splits, survivorship and selection bias, uncertainty, age effects, evaluation versus a simple baseline, no career guarantees. Defer youth/public amateur profiling until permission, age-appropriate safeguarding, privacy and data quality reviewed; avoid identifying private minors or publishing sensitive information. No forecasts in v1.
 
+### 6.5 Squad and recruitment modelling
+
+The [squad intelligence design](SQUAD_INTELLIGENCE.md) specifies additional conceptual tables (coach tenure, team style and tactical preset versions, slot/phase requirements, squad snapshots, relationships, historical benchmarks, gap and recruitment results) and evaluation gates. A roster is a set of possible lineups, not an average style vector. Use explicit constrained assignment, separate tactical requirement and execution evidence, handle missing capability evidence, compare internal reassignment vs acquisition, and evaluate supported marginal coverage by scenario. Do not use this as a causal prediction of points, chemistry or trophies. The first target is a small historical Barcelona case if the source is authorized. Full historical and modern systems, tracking and academy remain staged research.
+
 ## 7. Validation protocol — research before claims
 
 | Test level | Required checks |
@@ -203,6 +215,9 @@ engine/                    canonical contracts + pure analytics (existing lesson
   similarity/              distances, ranking, comparison explanations
   roles/                   independently versioned experimental role inference
   context/                 optional adjustments/models
+  tactics/                 team style and versioned tactical presets
+  squad/                   feasible role assignments, coverage, gaps and alternatives
+  recruitment/             directional targets, candidate assessment and explanations
 tests/                     synthetic fixtures, data/feature/ranking invariants
 research/                  notebooks + reproducible experiment configs/scripts
 src/                       React frontend; consumes one typed JSON/API contract

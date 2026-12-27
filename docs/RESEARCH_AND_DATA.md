@@ -26,7 +26,7 @@ The historical [Vaastav FPL repository](https://github.com/vaastav/Fantasy-Premi
 
 | Source | Evidence / coverage (verify pinned release) | Role in project |
 | --- | --- | --- |
-| [Pappalardo et al. (2019) Wyscout research dataset](https://doi.org/10.1038/s41597-019-0247-7); [Events catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002635763), [Matches catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002635760) | Historical event streams across seven competitions; time, location, players and outcomes. NIH catalog lists CC BY 4.0 for the event and match files. Confirm the exact Figshare version and license of every needed companion table, including players/teams/lineups, and apply attribution. | **Recommended first research candidate:** a full historic league season permits disjoint match-window comparisons and spatial style features. Start England if included and compatible; otherwise select a documented sufficiently complete competition. Not live 2024/25 data. |
+| [Pappalardo et al. (2019) Wyscout research dataset](https://doi.org/10.1038/s41597-019-0247-7); [Events catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002635763), [Matches catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002635760) | Historical event streams across seven competitions; time, location, players and outcomes. NIH catalog lists CC BY 4.0 for the event and match files. Confirm the exact Figshare version and license of every needed companion table, including players/teams/lineups, and apply attribution. | **Recommended first research candidate:** a full historic league season permits disjoint match-window comparisons and spatial style features. Propose Spanish first division 2017/18 for the Barcelona-first squad case; paper Table 1 reports 380 matches and 619 players. Confirm actual pinned artifacts and license; otherwise choose a sufficiently complete lawful competition. Not live 2024/25 data. |
 | [Hudl StatsBomb Open Data](https://github.com/hudl/open-data) | Events/lineups for selected competitions/seasons; 360 data only for selected matches. README sets attribution requirements; review repository license, exact use/redistribution scope and match completeness. | Alternative event adapter; spatial model, action-value experiments on an adequately covered historical season. 360 snapshots are not continuous tracking. |
 | [SkillCorner Open Data](https://github.com/SkillCorner/opendata) | Sample of ten 2024/25 Australian A-League matches with broadcast tracking/dynamic events; also season aggregates for physical, off-ball and passing. Provider documents tracking detectability and data errors. Verify release, terms and credit. | Later physical/off-ball feasibility and controlled local experiments, not automatically comparable or joinable with a historical English cohort. |
 | [Metrica Sports sample data](https://github.com/metrica-sports/sample-data) | Small event/tracking sample. Confirm format, terms, identity and limitations. | Tutorial for trajectories, speed smoothing, spatial/phase methods; not a league-wide scouting corpus. |
@@ -86,6 +86,22 @@ These approaches value outcomes of on-ball actions using estimated state/action 
 
 **Application:** fit scalers, learned embeddings and context parameters without test windows; select splits that reflect the task. Independent labels for held-out tactical comparison, disjoint match windows for style stability, group-disjoint splits for unseen players and chronological splits for progression. Compare to simple distances/naive position and raw-output baselines. Review coverage, uncertainty and fairness across cohorts. Report failed hypotheses.
 
+### R6 — Tactical role identification and candidate recruitment
+
+[Aalbers & Van Haaren (2018), Distinguishing between roles of football players in play-by-play match event data](https://www.janvanhaaren.be/assets/papers/mlsa-2018-roles.pdf) defines 21 expert-informed role candidates and learns role applicability from event features. This supports interpreting role as distinguishable from fame and output, but its labels/definitions and dataset are not automatically valid in ours. Use reviewed, nonexclusive, evidence-gated roles first.
+
+### R7 — Dynamic team strategy
+
+[Shaw, Dynamic analysis of team strategy in professional football](https://barcainnovationhub.fcbarcelona.com/wp-content/uploads/2020/01/56ce723e-barca-conference-paper-laurie-shaw.pdf) uses tracking to characterize formations across possession conditions and successive windows, with clustering and template assignment. Adopt phase/time-specific presets, distinguishing observed behaviour from analyst-stated requirements. Without tracking, do not claim exact formations or off-ball positioning from event heatmaps.
+
+### R8 — Team complementarity and recruitment fit
+
+[Player Chemistry: Striving for a Perfectly Balanced Soccer Team (2020)](https://arxiv.org/abs/2003.01712) distinguishes observed co-play interactions from estimating relationships among players not previously deployed together, with offensive/defensive pair metrics. It motivates testing relationships rather than ranking individual players alone; it does not establish our proposed coverage score as chemistry or causal transfer improvement. First build transparent demand coverage and alternative lineup assessment; evaluate whether interaction models improve independent holdout results.
+
+### R9 — Barcelona-first historical data
+
+[Pappalardo et al., 2019 paper, Table 1](https://doi.org/10.1038/s41597-019-0247-7) reports 380 matches, 628,659 events and 619 players in the Spanish first division research corpus. This is an appropriate candidate for historical Barcelona plus its reference/candidate league pool, conditional on verifying the exact 2017/18 release, needed companion table rights and actual completeness. [Hudl's Messi historical release announcement](https://www.hudl.com/blog/free-messi-data-2004-05-2020-21) describes a non-commercial Barcelona/Messi event data release over 2004/05–2020/21; useful as a later historical case study, but Messi match selection cannot establish a complete league candidate pool. Check actual match coverage, use and derived redistribution permissions before ingestion. Neither source supplies all current tactical or physical facts. No data acquired in this revision.
+
 ## 4. Candidate methods decision matrix
 
 | Question | Transparent initial baseline | Later experiment, only if justified |
@@ -97,5 +113,9 @@ These approaches value outcomes of on-ball actions using estimated state/action 
 | Context | observed context displayed; conditional exposure rates and simple matched comparisons | regularized models / partial pooling with honest holdouts; no causal promise |
 | Physicality/off-ball | measurements from appropriate authorized tracking/aggregate source | sequence/spatial models only with sufficient coverage |
 | Development | comparable time window profiles and confidence | validated forecasting; no unsupported youth/celebrity projection |
+| Team / coach context | phase-scoped evidence and reviewed dated presets | dynamic formation or phase clustering on suitable tracking/event data |
+| Squad gaps | feasible slot assignment, supported weighted shortfall and alternatives | validated interaction / complementarity models, scenario optimization |
+| Recruitment | directional target-role query; separate task level, marginal coverage and constraints | learning-to-rank with independently reviewed labels, historical holdouts and uncertainty |
+| Historical benchmark | predeclared compatible success/reference cases and comparison teams | context/era-adjusted models if compatible data and validation support them |
 
 No method has been implemented or benchmarked as part of this design revision. The research sources are a starting reading list and evidence for design choices, not claims that published experiments match our exact project or source restrictions. Add experiment results and source changes with dates.
