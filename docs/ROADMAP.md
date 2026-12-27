@@ -83,7 +83,8 @@ Status markers indicate scope only; phases may iterate. No calendar deadlines or
 ### Phase 4B — Team and squad intelligence pilot (after validated Player DNA and role evidence)
 
 - [ ] Add as-of squad snapshot, coach tenure, versioned team style and intended tactical preset contracts. Study phase-specific demands and uncertainty, supported on-ball subset first; do not invent off-ball behaviour.
-- [ ] With owner, write a Barcelona tactical hypothesis and synthetic lineup/roles/capability demands. Separate squad depth, execution level and complementarity. Implement feasible slot assignment and scenario-based gap coverage; account for versatile players without double-counting. Compare an internal reassignment with an added/replaced player. Return unknowns rather than absent capability when data lacking.
+- [x] Document [recruitment philosophy, comparison rules and fictional scenarios](RECRUITMENT.md). Player DNA vocabulary accepted in principle. Measurements still need validation.
+- [ ] Implement the fictional Barcelona scenarios and then verify real-world role demands. Separate squad depth, execution level and complementarity. Implement feasible slot assignment and scenario-based gap coverage; account for versatile players without double-counting. Compare an internal reassignment with an added/replaced player. Return unknowns rather than absent capability when data lacking.
 - [ ] Build directional recruitment query by gap, task-specific level target and explicit constraints, shortlist alternatives using same league reference, show profile vs level vs incremental coverage separately. No global team rating or claims about transfer impact. Explain which requirements are not measurable.
 - [ ] Independent gap/shortlist judgements, assignment and missingness invariants, compare position-only, role-only and output-based baselines. Freeze as-of data and compare historical choices carefully; no hindsight or causal claims. Study one team deeply then test transferability on held-out squads. Review design before coding.
 - **Exit gate:** one reproducible dated team + tactical scenario + supported gap + explained candidate alternatives (or abstention) and independent reviews. Real claim quality limited to available evidence. [Detailed method](SQUAD_INTELLIGENCE.md).
@@ -156,4 +157,4 @@ Use these exercises as an optional guide after delivery. Trace a recommendation 
 
 ## 6. Immediate next activity
 
-Review the [fictional squad scenario](PLAYER_DNA_REVIEW.md) and collect feedback on the trade-offs before building the demo. For the real-data pilot, verify candidate terms, coverage and feature support. Preserve the local prototype independently. Do not require the legacy files if the pilot can use a separate authorised source.
+Use the [recruitment brief](RECRUITMENT.md) and [fictional squad scenarios](PLAYER_DNA_REVIEW.md) as the basis for the small demo. Review the complete interaction before expanding coverage. For the real-data pilot, verify candidate terms, coverage and feature support. Preserve the local prototype independently. Do not require the legacy files if the pilot can use a separate authorised source.

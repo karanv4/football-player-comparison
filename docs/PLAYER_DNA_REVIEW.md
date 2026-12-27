@@ -118,7 +118,7 @@ Keep academy pathways separate from senior readiness. Use fictional examples fir
 
 **Larger pilot.** One historical La Liga season, eligible league players, one detailed Barcelona dossier. Audit lineups, player IDs, starts, substitutions, failed attempts, locations, outcome definitions, complete fixtures, rights and permitted derived outputs. Compare historical Wyscout 2017/18 with the separate StatsBomb 2015/16 league release. Select a source on actual usable fields and permitted use. Do not blend incompatible definitions. Keep contemporary squad and historical findings clearly separated. Ship the complete private pilot with tests, an evidence report and a trace from one football action to one recommendation. Then reverse-engineer that trace with the owner.
 
-**Open owner review.** First decide how much disruption a rotation signing may cause. Later review whether signature weighting should affect initial rankings, which Barcelona role to test first, and the interface direction. All examples, thresholds and decision rules above remain proposals unless specifically recorded as owner preferences.
+**Review update.** The owner accepted the Player DNA scope in principle. See [recruitment decisions](RECRUITMENT.md) for protected duties, acceptable disruption and the initial Barcelona-inspired striker case. Signature weighting remains experimental. Interface styling remains open.
 
 ## Research notes
 

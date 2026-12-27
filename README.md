@@ -6,6 +6,7 @@ An experimental, style-first football intelligence project. The ultimate goal is
 
 **Phase 0 — architecture and source audit.** The owner's unpublished local Version 0 prototype has been reviewed; the public repository retains the original React scaffold and tested synthetic Python lesson. Real-data validation and implementation are paused until data provenance, methodology and first milestone scope are agreed.
 
+- [Recruitment philosophy and decision rules](docs/RECRUITMENT.md) — team needs, alternative lineups, succession, minutes and transfer packages.
 - [Player DNA design review](docs/PLAYER_DNA_REVIEW.md) and [candidate catalogue](docs/PLAYER_DNA_CATALOGUE.md) — owner preferences, proposed scouting definitions and fictional Barcelona scenarios.
 - [Detailed product and technical roadmap](docs/ROADMAP.md) — revised milestones, learning path and acceptance gates.
 - [Architecture and research design v1](docs/ARCHITECTURE_V1.md) — domain model, data pipeline, comparison mathematics, validation and proposed technology.

@@ -2,6 +2,8 @@
 
 **Revision 1.0 — 27 December 2026; proposed, not implemented.** This records the owner's original motivation: construct a balanced squad for a particular manager, then identify and recruit *missing* profiles at the appropriate standard. Player DNA and similarity are enabling components, not the final product. [Core architecture](ARCHITECTURE_V1.md) · [Roadmap](ROADMAP.md) · [Research register](RESEARCH_AND_DATA.md).
 
+The [recruitment decision rules](RECRUITMENT.md) specify how to compare interventions, check minutes and package feasibility, and handle specialist exceptions. These refine the conceptual baseline below.
+
 ## 1. Football questions and modes
 
 - **System fit / missing links:** Given a dated squad, manager, league, tactical intentions, available players and ambition, what capabilities are underprovided? Which profiles could improve a specific role or unlock another player's strengths?
