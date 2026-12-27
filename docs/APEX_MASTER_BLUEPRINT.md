@@ -1,14 +1,14 @@
 # APEX Football Intelligence — master blueprint and continuity handoff
 
-**Revision 1.1 • 28 December 2026 • Recent-first direction accepted; data admission pending**
+**Revision 1.2 • 28 December 2026 • Strict free; recent fixture foundation implemented; player data gate pending**
 
 **Purpose of this file:** the single starting document for future development, including a new chat, a new coding agent, or the owner returning after a break. It consolidates the conversations, original project specifications, local backup audit, subsequently committed research and recruitment designs, design iterations, data findings, engineering choices, and next steps. It distinguishes agreed principles from recommendations, implementation from validation, and current scope from future ambition.
 
-**Status:** planning freeze; do not merge the draft or commence substantial implementation until the owner reviews this blueprint and the first acquisition gate is resolved. The research baseline is already implemented on a review branch but has only been exercised with fictional data. Do not claim a live engine, accurate player rankings, present-day roster, scout-grade predictions, or complete working app. This plan is designed to catch failures early, not guarantee that no future problem can occur.
+**Status:** owner approved recent-first work and a strict ₹0 budget. [Milestone 02](ENGINE_MILESTONE_02.md) has ingested real pinned CC0 fixture context on the review branch. The fixture adapter and optional no-cost 24/25 coverage probe plus existing fictional research baseline pass 59 tests; richer player evidence admission still pending. A dated [Barcelona roster observation](BARCELONA_DOSSIER_2026_12_28.md) exists, not a validated tactical model. Do not merge the draft, claim a live engine, real player rankings, scout-grade predictions or a complete app. This plan is designed to catch failures early, not guarantee that no future problem can occur.
 
 **Owner's latest design approval:** existing dark desk theme; Rose & Sage is the default light theme; no experimental full-page print texture; no generated portraits. Keep acid graphics as crisp, restrained football art, especially on Home and secondary page mastheads.
 
-**Immediate first decision:** recent-first, Barcelona-only deep Team Lab and broad La Liga reference/candidate pool. Prefer 2024/25 as complete first corpus, 2025/26 for temporal evaluation, 2026/27 current dated dossier and partial-season evidence. [ADR-001 — recent data source decision](RECENT_DATA_SOURCE_DECISION.md) is authoritative on rights, coverage, acquisition, fallback and scope, overriding older historical-first discussions. Historical 2015/16 StatsBomb and 2017/18 Wyscout are optional internal benchmark/adapter fixtures only. No recent real dataset acquired yet.
+**Immediate first decision:** recent-first, Barcelona-only deep Team Lab and broad La Liga reference/candidate pool. Prefer 2024/25 as complete first corpus, 2025/26 for temporal evaluation, 2026/27 current dated dossier and partial-season evidence. [ADR-001 — recent data source decision](RECENT_DATA_SOURCE_DECISION.md) is authoritative on rights, coverage, acquisition, fallback and scope, overriding older historical-first discussions. Historical 2015/16 StatsBomb and 2017/18 Wyscout are optional internal benchmark/adapter fixtures only. Real OpenFootball fixture context acquired, not a player event dataset. Current 26/27 results are stale (69/170 due schedule rows, latest 20 Sep); no current league claims from that source. Source manifest and tests described in milestone 02.
 
 ## 0. Read this first — project continuity
 
@@ -643,7 +643,7 @@ Unknown unknowns cannot be enumerated exhaustively. APEX must detect, stop, expl
 
 1. Review summary and this master plan. Tell us disagreements or missing vision; broad approval sufficient. Agree P1F/P1D next. No need to answer every detail already discussed.
 2. No historical downloads needed now. We will prioritize lawful no-cost recent source samples and verify exact season access, fields and terms. If access requires an owner-side account or a file, ask for one targeted step, not credentials or old 403 links.
-3. Recent-first owner preference confirmed. Default no spend: later confirm whether strictly free or willing to consider a limited paid data plan *after* relevant sample and rights checks. No purchase or signup authorized.
+3. Owner confirmed strict ₹0. No paid trial, payment or subscription. Next necessary possible owner action: elect a truly free account on API-Football (official docs 24/25 free candidate, not later seasons) and review permitted use; optional local one-call coverage probe in milestone 02 keeps key private. No signup performed; player sample and rights still required.
 4. Confirm if local Antigravity changed after existing uploaded backup. Keep old unchanged. No need to send same backup or run a pull immediately; safe separate checkout later.
 
 ### Useful soon (optional; no initial blocker)
@@ -678,7 +678,7 @@ If chat limit/context ends, future agent starts from this file in repo rather th
 
 For every milestone: check source and rights; current commit/branch; note chosen task and assumptions; write small coherent code/tests/contracts/quality report; compare expected results; checkpoint exact code/artifact versions and unresolved gates; owner review before next major scope or merge. This file is master navigational charter; specific data/evaluation/decision records versioned and linked, not repeated unnecessarily. New revision if evidence changes.
 
-Current state: 30 local Python tests passed in prior milestone on fictional data; this research update did not run new engine tests, acquire actual recent files, implement any new adapter or validate real rankings/UI. Draft branch documents the new recent-first decision; main preserved. Next: follow ADR-001's private source admission and sample audit while preparing small fictional end-to-end onboarding/Team Lab and current dated dossier/pathway. Do not run unreviewed whole corpus or overwrite local work.
+Current state: [milestone 02](ENGINE_MILESTONE_02.md) acquired and hash-verified real CC0 fixture snapshots for three recent seasons, ran the new fixture adapter and 59 tests (30 prior + 29 new). Player-source rights and samples remain blocked; Openplay identifies WhoScored/Opta upstream, no authorized event download. API-Football documented free-year limitation 2024 season start or earlier; optional coverage checker built, no live key/request. Current team factual dossier recorded separately. Main preserved; no real player rankings/UI or learned model validation. Next: free-only source admission and real player sample after permission; small fictional end-to-end onboarding/Team Lab and dated current dossier path as needed. Do not overwrite local work.
 
 ## 18. Research evidence register and appendices (reviewed 27–28 December 2026)
 
