@@ -1,211 +1,143 @@
-# Football player identity engine — product and technical roadmap
+# APEX Football Intelligence — development roadmap v1
 
-**Status:** Active working roadmap · 27 December 2026  
-**Audience:** Project owner, contributors and future reviewers  
-**Current milestone:** 1A, the first Player DNA feature-extraction prototype
+**Revision:** 2.0 · 27 December 2026  
+**Current phase:** 0 — architecture review and source audit (implementation paused).  
+**Authoritative companion designs:** [Architecture and mathematical design](ARCHITECTURE_V1.md) · [Research and data register](RESEARCH_AND_DATA.md)
 
-## 1. Product vision
+This supersedes the initial roadmap after examining the owner's unpublished Antigravity prototype. The original version remains in the Git history at [the first Player DNA commit](https://github.com/karanv4/football-player-comparison/blob/40a5a9e4e1a8d2fb6ec4258dd570fbf0d0742362/docs/ROADMAP.md). Original tactical specifications, existing Python lesson and frontend files remain intact. No code changes are part of this design revision.
 
-Build an evidence-based football profile discovery engine for a football enthusiast, with a long-term path toward tactical analysis, scouting and a public product. The question is not simply "who is better?" or "who has the same goals and assists?", but **"who plays in a similar way, why, how certain are we, and how effective are they?"**
+## 1. Vision
 
-Position is a starting context, not a player's identity. Output, tactical duty, behavioural tendency, athletic capacity and opportunity are related but different concepts. No system can completely eliminate bias or identify a player's intrinsic style independent of all circumstances; the objective is to quantify relevant differences, expose assumptions and test them.
+Understand a player's footballing identity and discover stylistic relatives across compatible tactical contexts, independent of reputation, goals/assists, age, team status or performance level. Use reliable evidence, explicit feature definitions and uncertainty. Support profiles, transparent similarity search, scouting/feature-specific analogues and historical player versions, then validated development research. For long-term public or commercial release, establish usage rights, privacy and independent methodological validation.
 
-Four product pillars:
+A research MVP is not a production scouting tool. First prove a narrow, historically documented, adult, single-competition task. A complete current multi-league database, physical tracking, youth forecasting and advanced deep learning are not prerequisites.
 
-| Pillar | User-facing capability |
+## 2. Snapshot of current progress
+
+| Component | Status |
 | --- | --- |
-| Player DNA | Explain a player's behavioural, tactical, execution, physical and context profile for a particular observation window. |
-| Similarity | Search a player and retrieve the closest sufficiently supported profiles, with decomposed similarities, differences, filters and evidence. |
-| Scouting | Explore an individual player, including lesser-known prospects; examine strengths, limitations, role flexibility, context, supporting observations, and composite stylistic references. |
-| Development | Compare versions of players across time, roles and environments; investigate progression and report cautiously validated future projections when enough longitudinal evidence exists. |
+| Original public React/TypeScript scaffold + specifications | Preserved |
+| Owner's private local prototype (five scripts, search UI, 351 exported profiles) | Audited as Version 0, not uploaded; source data unverified |
+| Initial standard-library Python lesson (11 features, ten tests, synthetic examples) | Implemented and retained; no real-data validation |
+| V0 algorithm issues and source inventory | Documented |
+| Architecture v1 and evidence register | Proposed for owner review |
+| Source rights, canonical IDs and new real-data baseline | Pending; blocks implementation/release claims |
+| Scientific validation, deployed app, professional-grade scouting, potential forecasting | Not implemented/validated |
 
-The primary search ranking is **style resemblance**, independent of unrelated execution output, reputation, club prestige, market value or a predicted ceiling. Role and physical characteristics can be separate comparisons or explicitly selectable filters. Quality is still a valuable separate dimension. No arbitrary overall rating or famous-player-name boost.
+Do not push the local data directory, generated player JSON, tokens, or unpublished source indiscriminately to the public repository. First reconcile local and remote safely and confirm code/data permissions. Keep the backup untouched. GitHub is the published code/design snapshot, not a reliable record of everything on the owner's machine.
 
-### Non-goals for the initial product
+## 3. Milestones with hard gates
 
-- Live scores, fantasy football rankings, transfers or betting predictions.
-- Forced one-dimensional ratings, hard archetype labels or goals-and-assists twins.
-- Claiming an accurate "next superstar" prediction from small youth samples.
-- Scraping data without permission, redistributing licensed material, or guessing missing attributes.
-- Training a deep model or building an elaborate UI before a usable, validated baseline.
-- Treating user or model opinions about famous players as ground-truth labels.
+Status markers indicate scope only; phases may iterate. No calendar deadlines or guaranteed launch date. A phase is done only when its exit artifacts and criteria are reviewed. Keep small commits and explain each layer to the owner.
 
-## 2. Football identity and evidence model
+### Phase 0 — Discovery, architecture and data decisions (current)
 
-A player profile is a **versioned record over a player, source and specific time window** (season, club spell, coach, tactical role or match segment). A player ID remains stable; observation IDs distinguish windows. Multi-position players can have several profiles when observations support them. Overlapping windows are possible but should not be treated as independent samples.
+- [x] Record product philosophy and separate style, level, role, physical, context and potential.
+- [x] Audit the local Version 0 source logic and exported dataset; identify positioning, score, feature semantics, missingness, GK, and context problems (not a raw data audit).
+- [x] Research event-based style representation, action value, dynamic roles, standardization, held-out validation and data candidates.
+- [x] Draft the architecture, data model, comparison contract, source register and roadmap.
+- [ ] Owner reviews and agrees scope, provisional decisions, data-source candidate and evidence rules; record disagreements and unresolved trade-offs.
+- [ ] Inventory existing raw data paths, SHA-256, column headers and provenance/licensing; inspect duplicate Arsenal candidate, source IDs, grain and season coverage, not just file sizes.
+- [ ] Verify candidate open source release, each needed table's rights and attribution; select a complete adult league season (historical event data preferred, exact season not predetermined). Prepare manifest and source selection justification; confirm data volume, sample sizes, compute, core style features possible. If candidate fails, use alternate source rather than invent data.
+- [ ] Reconcile Git local/remote on a safe backup, create a non-destructive integration workflow and data exclusions before any publication. Keep Version 0 as offline baseline and original docs/history as decision records.
+- **Exit gate:** written review/decision ledger, verified first dataset and allowed use, explicit planned features, no unapproved data/code disclosure; implementation scope agreed.
 
-| Axis | Definition | Example evidence | Interpretation |
-| --- | --- | --- | --- |
-| Style | What the player repeatedly chooses or tends to do, conditional on their opportunities | Take-on attempts per possession, pass direction or spatial distribution, runs behind | Not necessarily better when large. |
-| Level | How successfully the player executes actions, with difficulty/opportunity considered where possible | Take-on success, finishing relative to chance quality, pressure-adjusted completion | Not a synonym for goals/assists or overall talent. |
-| Risk / flair | Decision preference under available options and potential consequences | Ambitious pass selection, willingness to carry under pressure | An attempted through-ball share is only a proxy, not a validated risk score. |
-| Physical profile | Measured athletic and anthropometric characteristics | Sprint velocity, acceleration, distance, aerial reach where actually available | Separate morphology from behaviour; account for tracking definitions and sample. |
-| Tactical role | Inferred combination of responsibilities, zones and phase-dependent behaviours | Build-up positioning, overlap/underlap, isolation, pressing triggers | Multiple role affinities may coexist and need not sum to 100. |
-| Context | Opportunities and constraints | Team possession, coach, team spacing, phase, opposition, match state, league | Store observed context and separately version any adjustment; never imply causal removal by default. |
+### Phase 1 — Reliable data pipeline (first implementation)
 
-The initial 20 dimensions and 27 archetypes in [player_profile_spec.md](player_profile_spec.md) and [archetype_weight_matrix.md](archetype_weight_matrix.md) remain useful hypotheses and historical design records, not validated scoring rules. They are not deleted or silently replaced. In particular:
+- [ ] Set up local Python virtual environment and pinned dependencies only as needed, and a repeatable command; confirm work on Windows. Commit synthetic fixtures, not restricted source data.
+- [ ] Build one adapter, canonical IDs and immutable source snapshots with manifest. Store original record identifiers and raw/canonical units. Implement identities, transfer/club spells, time/appearances, nominal position provenance, coordinate orientation and phase; use unknown for unreliable positions.
+- [ ] Validate row counts, duplicate keys/snapshots, invalid events, impossible denominators, played exposure, provider-specific exceptions and source joins. Quarantine questionable rows; document coverage and discrepancies. Test real spot samples manually against original records.
+- [ ] Keep data transformation independent from website and model. Reproducible data quality report and schema version.
+- **Exit gate:** every accepted row traceable to authorized source and definition; repeatable ingestion, data/identity tests pass; gaps visible. No name-based role assignments, silent missing→0 or leakage from merged overlapping snapshots.
 
-- A role-affinity vector is a descriptive summary, **not** the primary input to stylistic similarity; similar average role affinities can hide different behaviours.
-- A style feature should describe choices or involvement rather than rewards for success. Features that mix attempt volume and execution must be split, documented as proxies, or excluded from pure-style ranking.
-- Separate raw shared-reference scaling (for comparing players across positions) from position-relative percentiles (for context). A fullback at the 90th percentile of a particular action is not automatically equivalent to a striker at the 90th percentile in another reference population.
-- Revisit the legacy TypeScript similarity/data contracts only once the Python experiment has established a stable, tested schema.
+### Phase 2 — Scientific Player DNA baseline
 
-## 3. Data feasibility and rights
+- [ ] Review the existing synthetic lesson; map each usable feature to explicit provider definitions. Adopt small measured attempt frequencies, shares, open-play spatial action distributions and separate execution rates, with no unsupported off-ball/athletic risk claims.
+- [ ] Build player-season and disjoint match windows; preserve minutes/exposure and role/club context. Keep raw observations, feature statuses, denominator, evidence, confidence and reference IDs. Show physical and unavailable data honestly.
+- [ ] Fit shared reference transforms on declared reference/training cohort; robust scaling/rank alternatives tested. Within-position percentiles only for context display. Evaluate exposure choices, nulls/zeros, low support and redundant/correlated metrics, group-level feature importance.
+- [ ] Produce a limited reproducible set of real profiles, generate feature dictionary, coverage report and example explanations. Review with owner; trace a feature from actual records through formula to output.
+- **Exit gate:** exact, auditable feature arithmetic; no outcome in default style features, no hard-coded reputation/position roster, no fake tracking metrics, schema/reference validated. Meaning of each feature accepted.
 
-The engine will be source-independent. First audit research-accessible sources rather than assuming the originally proposed 2024/25 Premier League data is obtainable. Potential sources to investigate:
+### Phase 3 — Similarity baseline and research evaluation
 
-- [StatsBomb Open Data](https://github.com/statsbomb/open-data): event/lineup samples and selected 360 spatial snapshots.
-- [Metrica Sports sample data](https://github.com/metrica-sports/sample-data): example event and tracking datasets.
-- [SkillCorner Open Data](https://github.com/SkillCorner/opendata): tracking and richer context examples.
+- [ ] Implement explicit symmetric, coverage-aware grouped distance, exact candidate ranking, stable ties and pre-retrieval filters. Support comparison of eligible cross-position players, with separate GK family. Keep style/level/physical/context outputs independent; optional directional tactical replacement mode separately named.
+- [ ] Implement shared feature/exposure eligibility and abstention; document provisional thresholds, sensitivity and raw distance semantics. Only introduce 0–100 display after reference-identified calibration; no fake percentages, floors or archetype/celebrity bonus.
+- [ ] Provide top matches/differences from weighted feature contributions, data support and excluded groups. Compare against naive output-stat and same-position rankings, and V0 on compatible evidence only if source rights/data resolved.
+- [ ] Predeclare holdout protocol and success criteria against baseline before tuning: disjoint-match player retrieval, blinded expert pair/triplet judgements, counterexamples, coverage, ranking stability, subgroup effects. Compute Recall@k/MRR, agreement, uncertainty and failures; test self/symmetry/quality-invariance/zero-coverage/filters. Include same-team exclusion and out-of-domain conditions where practical.
+- **Exit gate:** style search explained and reproducibly evaluated on independent evidence, no unsupported match scores, chosen baseline and known limitations documented. If evaluation fails, revise the feature/reference design before adding ML or frontend polish.
 
-These are candidates, not a promise of full coverage or commercial rights. Inspect source terms, actual seasons/matches, attribution rules, release/commercial permissions, metric definitions and sample sizes before importing or distributing data. Record exact source release/version, identifiers, unit, denominator, ingestion date, license/terms, coverage and definition mappings. Store proprietary/raw/private data outside the public repo; commit only permitted data or synthetic fixtures, never credentials.
+### Phase 4 — Tactical role and context research
 
-| Layer | What it enables | Limit |
+- [ ] Audit old 27 role templates/weights. Roles inferred as non-exclusive reference hypotheses; separate behaviour from quality; dynamic/phase specificity only if data supports. Label insufficient evidence.
+- [ ] Test position/role assignment based on observed lineup/segment data; evaluate expert agreement and ambiguity. Compare groupings with clustering or interpretable NMF when enough data is present; keep simple rules if learned methods fail.
+- [ ] Research opportunity normalization, possession/formation/game-state context, matched peers and regularized adjustments; observed and adjusted profiles versioned separately. Evaluate across teams/time/compatible competitions; acknowledge confounding and domain shift.
+- [ ] Add domain-specific execution comparisons, potential xG/xT/VAEP experiments after source and model validation; avoid deriving an overall ability rating from role affinity.
+- **Exit gate:** improvements measurable versus the transparent baseline with independent evaluation and coverage reported, limitations explicit. Roles not hard constraints on primary style search.
+
+### Phase 5 — First product experience (private research MVP)
+
+- [ ] Agree visual identity and information architecture with owner; distinct design, not copied from other analytics services. Reuse React/Vite and a typed profile/result contract, start from static versioned JSON if sufficient; no duplicated scoring formulas.
+- [ ] Player-version search, supported filters, ranked neighbours, detail profiles, side-by-side comparisons, raw metrics/units/sample and meaningful spatial visualizations. Handle empty results, ineligible features, no matches and unavailable data. Clearly label metric and score definitions and source attribution.
+- [ ] Individual scouting report: underlying style/execution/context/role evidence, observed strengths/limitations, tactical fit caveats and group-specific composite analogues (not a fame-based mix or ceiling claim).
+- [ ] If needed, implement typed FastAPI endpoints around pure engine, local persistence and PostgreSQL migration only when warranted; caching indexes track dataset/reference/model versions, schema validation, accessibility, responsive design, integration tests, privacy/security and data scope.
+- **Exit gate:** genuine search → supported ranking → evidence report/side-by-side works on one authorized corpus; source terms permit the actual audience; independent model tests and product smoke tests pass. No public launch automatically.
+
+### Phase 6 — Player development and richer evidence
+
+- [ ] Compare player windows across time, club spells and roles, retaining versioned compatible reference and coverage. Quantify observed changes and context/confounding, not unsupported causal effects.
+- [ ] Pilot authorized tracking/physical datasets; align events/coordinates/time, test speed thresholds and uncertainty, cover off-ball and phase-specific behaviours. Do not conflate tracking sample and league-wide event metrics.
+- [ ] Add separate GK family only when dedicated data/definitions valid; evaluate GK retrieval independently.
+- [ ] Investigate longitudinal models of defined targets with temporal holdouts, selection/survivorship bias, uncertainty and simple baselines. Distinguish style analogue, current level and projected scenario. For youth scouting, defer until rights, relevant safeguards, private-data minimization and validity are reviewed.
+- **Exit gate:** observed development history robust, physical/off-ball evidence demonstrably measured, any projections validated and purpose-specific or omitted.
+
+### Phase 7 — ML and AI research (conditional, not mandatory)
+
+- [ ] Reproduce suitable published methods (player vectors/NMF and optional action-value models); compare against our own transparent baseline on locked splits. Track seeds, parameters, versions and reproducibility.
+- [ ] With independent labelled pairs/triplets, experiment with metric learning and learned representations, clustering and hybrid methods. Monitor identity/club/league leakage, explanation quality and generalization.
+- [ ] Deep learning using sequences/tracking only with sufficient labelled/quality-controlled data, infrastructure and clear incremental benefit. Establish privacy and provider rights; evaluate under domain shift and output uncertainty.
+- [ ] AI analyst can read retrieved calculated evidence, cite provenance and articulate uncertainties; no unsupported stats, hallucinated traits or reputation-generated rankings. Distinguish evidence, interpretation and hypothesis. Test claim faithfulness and abstention.
+- **Exit gate:** objective improvement, credible generalization, reproducibility, limitations, documented cost/complexity trade-off; retain simple baseline where better.
+
+### Phase 8 — Release hardening (explicit owner decision)
+
+- [ ] Confirm licensing/attribution and public/commercial use for all data and derived outputs; code license, rights and security review. Privacy and youth safeguards, data deletion/correction policy, accessibility, user feedback.
+- [ ] Choose hosting/database based on real cost/performance requirements. CI, dependency pinning, reproducible model runs, versioned data/model registry, migrations, backup/restore, monitoring, security tests and rollback.
+- [ ] Maintain observational drift checks, model cards, version comparisons, dataset and source updates, ongoing evaluation. Avoid claiming professional-grade or unbiased scouting without external validation.
+- **Exit gate:** owner explicitly approves a documented release, verified rights and operations, independent evidence. No automatic commercial launch.
+
+## 4. Decisions to settle before code, and evidence-triggered decisions
+
+| Decision | Current recommendation | Status |
 | --- | --- | --- |
-| Aggregate counts | Per-90 frequency, shares and observed execution rates | No reliable off-ball movement or tactical intention from counts alone |
-| Event streams | Action locations, sequences, pressure proxies, phase-dependent tendencies | Events may omit movements when the player is not involved |
-| Tracking | Off-ball movement, measured speeds, distances, positioning and space use | Requires sufficient coverage, consistent speed thresholds, and validated tracking |
-| Expert review / video | Action context, responsibility and qualitative patterns | Human labels can be subjective; lawful footage and repeatable annotation needed |
+| First corpus | Historical open event dataset, Wyscout research corpus candidate; start with a documented England season if feasible. StatsBomb alternate. | Pending source/license/sample audit and owner agreement |
+| Old prototype | Keep private/adapt only verified parts after safe integration; never overwrite local files. | Agreed direction; merge strategy pending |
+| Feature families | Style, execution, role, physical, risk proxy, context; first stage only measured supported subset. | Proposed contract |
+| Similarity | Symmetric style-first grouped Manhattan baseline, directional replacement separate. | Provisional pending baseline tests |
+| Thresholds | Support/coverage thresholds transparent and reviewed per source; starting example 70% weighted compatible coverage, no mandatory validation metric target until benchmark defined. | Not validated |
+| Tech stack | Local Python + existing React, static outputs, data/ML/API technologies introduced later. | Proposed, reversible |
+| Product scope | Research MVP before full scouting, no youth projections or commercial deployment. | Proposed, owner sign-off pending |
 
-Youth profiles: use legitimately published or authorized data, avoid private identifiers, location or contact details, intrusive monitoring, or unsupported personal assessments. Public-facing youth prediction is deferred until permission, quality and appropriate safeguards are established. Report unknown attributes as unknown; no unsupported maturity or fitness assumptions.
+Design choices are recorded as hypotheses not irreversible commitments. Change architecture only through a dated design decision noting the problem, options, new evidence, trade-offs and tests needed; version old outputs. No claim of preventing every future architectural change.
 
-## 4. Architecture and technology (incremental)
+## 5. Owner's learning path and working method
 
-```text
-Versioned data + event definitions
-               |
-        Validation / ingestion
-               |
-     Feature extraction (Player DNA)
-               |
- Reference scaling + coverage diagnostics
-               |
-  Independent style / level / risk / physical vectors
-               |
-     Similarity and role inference
-               |
-        API & persistent storage
-               |
- Search / scouting / two-player comparison UI
-```
-
-- Python standard library for the initial study module; NumPy/pandas once data volumes demand it. Python 3.10+ is the starting target.
-- scikit-learn for baseline optimization, clustering, embeddings and context investigations when meaningful data exists. PyTorch only for later justified models.
-- Existing React / TypeScript / Vite frontend remains untouched while the engine contracts mature; API contracts and UI consume one canonical feature definition, not duplicated formulas.
-- Consider FastAPI, PostgreSQL, typed DTOs and migrations when persistence/API become necessary. Do not provision paid services during the first milestone.
-- Use small independently tested functions, readable names, reproducible fixtures, explicit random seeds, data lineage, versioned model/feature/reference IDs and reproducible evaluation scripts.
-- Keep the project sustainable: document assumptions, do incremental commits, explain trade-offs and build one small working layer at a time. Product design and visual style will be decided with the owner; no copied proprietary UI.
-
-## 5. Milestones and acceptance criteria
-
-Status: [x] implemented for the indicated narrow scope; [ ] pending. Roadmap stages are gates, not calendar promises; a later stage may loop back based on evidence.
-
-### 0 — Product foundation and preservation
-
-- [x] Preserve existing Git history, frontend scaffold, role taxonomy and original specifications.
-- [x] Record shared product vision, teaching process and scope.
-- [ ] Resolve legacy TypeScript/schema differences when a stable interface is ready.
-- **Exit gate:** Roadmap exists, legacy files remain accessible, no unapproved redesign or data publication.
-
-### 1 — Player DNA: make the first evidence vector
-
-**1A — Aggregate feature extraction and learning baseline**
-
-- [x] Define a synthetic, source-tagged player-window observation contract.
-- [x] Validate minutes, event counts and known numerator/denominator consistency.
-- [x] Implement 11 explicitly defined per-90, share and observed-success features, with a separately tagged risk proxy.
-- [x] Preserve null versus observed zero, raw numerator/denominator, units, pillar and availability.
-- [x] Run a synthetic example with equal take-on frequency and different execution outcomes; automated regression tests.
-- [ ] Review the lesson with the owner; discuss limitations of per-90 and data evidence.
-- **Exit gate:** Reproducible tests pass, no ungrounded ratings, fixture is clearly synthetic. Completion of this prototype is not completion of real-world Player DNA.
-
-**1B — Actual data audit and ingestion**
-
-- [ ] Compare available source coverage, license, attribution, definitions and required sample counts. Choose the first supported competition/season (not necessarily Premier League).
-- [ ] Obtain an authorized data sample; implement one documented source adapter. Preserve source IDs, mappings, units, opportunity counts and source timestamps. Set stable player and window IDs.
-- [ ] Check duplicates, transfers, date windows, team/position changes, extra time, event definitions, incomplete matches and tracking limits.
-- [ ] Make the first real feature profiles reproducibly, with source attribution and explicit coverage.
-- **Exit gate:** Reproducible data contract and rights audit; inspect real profiles against their source rows; no invented fields.
-
-**1C — Full feature catalogue and reference scaling**
-
-- [ ] Derive ball involvement, spatial preferences, on-ball vs off-ball features, sequence patterns and phase-specific behaviours where supported.
-- [ ] For each candidate feature document units, intent, numerator/denominator, exposure, expected direction, data quality, proxies and dependencies. Separate volume from efficiency; flag features that mix them.
-- [ ] Normalize mixed units into a fitted, versioned reference space. Evaluate robust scaling versus ECDF percentiles; decide whether a score describes tendency or effectiveness, and whether higher is intentionally better.
-- [ ] Allow separate within-position percentile views. Test stable cross-position features on shared distributions before comparing across positions; reject incompatible measurement definitions.
-- [ ] Investigate missingness, minimum exposure, low-sample shrinkage or uncertainty, correlations and redundant features; no universal threshold assumed.
-- **Exit gate:** Stable transformations, reproducible fitted reference metadata, missing samples don't turn into artificial matches, and low coverage is visible.
-
-### 2 — Similarity research baseline
-
-- [ ] Define comparison modes (style-default, role, physical, performance) with separate user-controlled filters. Do not automatically penalize age, level, team, league or nominal position in stylistic distance.
-- [ ] Compare interpretable distance functions (e.g. weighted Euclidean or Manhattan; cosine as a candidate because it measures direction but ignores magnitude); calibrate/describe 0–100 resemblance mapping as a score, not a probability.
-- [ ] Compare jointly observed, harmonized features; require meaningful coverage, report shared dimensions, evidence support and small samples. Insufficient evidence returns unavailable, not an inflated score.
-- [ ] Exclude reference self-match and handle duplicates or same-player versions explicitly. Produce top 5–10 candidates, with differences, nearest-neighbour explanation and stable tie breaking.
-- [ ] Test whether quality-only changes preserve style rankings, same-label/different-style players separate, and shared traits across positions can surface.
-- [ ] Validate with blind expert pair/triplet comparisons, negative controls and ranked retrieval tests. Compare against naive stat-output and position baselines; document failure cases rather than tuning to celebrity examples.
-- **Exit gate:** Reproducible rankings with evidence coverage and independent validation; no claim of unbiased ground truth.
-
-### 3 — Tactical role inference and context research
-
-- [ ] Audit original 27 archetypes and dimension weight matrix; evaluate whether weights encode execution rather than behaviour. Provide non-exclusive role affinities with rationale and uncertainty.
-- [ ] Explore data-discovered clusters or embeddings only after a baseline. Evaluate stability, interpretability and sensitivity; cluster memberships are descriptive, not definitive positions.
-- [ ] Separate in-possession/out-of-possession roles and opportunity-driven variation.
-- [ ] Build context layers using appropriate observed variables and candidate possession adjustments; test on holdout season, team, role switches and league switches; distinguish statistical adjustment from causal effect.
-- [ ] Compare observed vs adjusted results and publish uncertainty; don't claim to remove coaching or league effects completely.
-- **Exit gate:** Model adds measurable explanatory value on holdout evidence; role vector and contextual assumptions are independently inspectable.
-
-### 4 — Search and scouting MVP
-
-- [ ] Build version-aware player browsing (search, seasons, clubs, roles), top matches, compare two profiles in detail, profile radar/distributions with appropriate labels, underlying metric and source/exposure explanations.
-- [ ] Individual scouting report: on/off-ball evidence, tactical fit with caveats, measurable strengths/limitations, physical profile with missing metrics visibly unavailable, timeline, version comparison.
-- [ ] Composite analogues: separate feature groups, choose supported reference players independently, explain why each fits; avoid naive celebrity/name blending or arbitrary style/potential percentages.
-- [ ] Establish API schema, versioned storage, safe caching, pagination, indexing, validation, error states, responsive and accessible UI. Collaborate on a distinct visual design.
-- [ ] With real data and permissions, implement appropriate auth/data restrictions; verify accessibility, privacy, data provenance and deployment configuration.
-- **Exit gate:** Search → candidate results → detailed comparison → scouting report works end to end on supported real data, including honest empty states.
-
-### 5 — Development and youth scouting research
-
-- [ ] Windowed profiles across seasons, coach/system/role and transfers. Compare only compatible data and avoid conflating a position change with development.
-- [ ] Distinguish observed ability, stylistic reference and projected outcome; never select a famous analog merely to indicate projected ceiling.
-- [ ] Evaluate longitudinal data completeness, age-related changes, sample exposure, uncertainty and selection/survivorship bias; protect minors and avoid unsupported trait inference.
-- [ ] If evidence is sufficient, use temporal holdouts, age-aware calibration and measured ranges/scenarios. Compare against simple baselines; report error, uncertainty, bias checks and abstain when unsupported.
-- **Exit gate:** Development history demonstrably reliable; future forecasts only after validation, not part of initial MVP.
-
-### 6 — Machine learning, richer data and tactical assistant
-
-- [ ] Compare learned representations to transparent baselines. Candidate approaches: clustering, dimensionality reduction, metric learning with independent reviewed examples; train/test splits by player/season/team to control leakage.
-- [ ] Acquire compatible event, phase and tracking data legally; experiment with sequence/spatial models and off-ball role inference. Use simple baselines first.
-- [ ] Deep learning only if data suffices and it produces a measurable, reproducible improvement. Evaluate explainability, robustness, cost and error cases.
-- [ ] AI-generated explanations reference retrieved source evidence, calculated metrics, coverage and limitations. No generated ratings or unverifiable player facts; separate hypotheses from supported findings.
-- **Exit gate:** Quantified evaluation, data/model provenance, transparent fallbacks and no reliance on a language model as the sole judge.
-
-### 7 — Release, maintain and scale
-
-- [ ] Review rights, security, privacy, accessibility, product design and operational costs before public/commercial deployment.
-- [ ] Version API, data snapshots, feature definitions and ranking models; add migrations, backups, reproducible offline evaluation, CI, integration and UI tests.
-- [ ] Monitor coverage and drift across seasons/leagues; publish limitations and feedback process; revisit decisions when evidence contradicts assumptions.
-- **Exit gate:** Reliable operations, reviewed permissions and reproducible outputs; launch is a deliberate separate decision.
-
-## 6. Learning curriculum alongside development
-
-| Milestone | Concepts learned hands-on | Practical exercise |
+| Phase | What we learn together | Small milestone exercise |
 | --- | --- | --- |
-| 1A | Python basics, dataclasses, optional values, functions, ratios, per-90, invariant/unit tests | Predict the demo outputs; change synthetic attempts and compare. |
-| 1B | JSON/CSV, schemas, ETL, validation, joins, IDs | Trace one raw event or aggregate through the adapter. |
-| 1C | Mean, spread, outliers, quantiles, feature vectors, correlation, missingness | Scale a few metrics manually; identify duplicates and tiny samples. |
-| 2 | Vector distances, weighting, rank evaluation, coverage | Compare two toy vectors, then alter quality only. |
-| 3 | Clustering, regression, confounding, interpretation | Compare observed and context-adjusted feature values on holdout data. |
-| 4 | SQL, HTTP/REST, JSON, frontend state, charts, accessibility | Trace one player search through backend to frontend. |
-| 5–6 | Temporal leakage, validation, uncertainty, ML representations, neural networks | Compare a learned model with the baseline; investigate failures. |
-| 7 | Git, CI, deployment, testing, observability | Review a change, reproduce tests, release intentionally. |
+| 0 | IDE vs Git/GitHub, files, source rights, what an architecture is | Examine source file inventory, backup and approved merge; identify dataset origin |
+| 1 | Python syntax/functions, CSV/JSON, tables/keys, data quality, joins and tests | Trace one fixture event, validate minutes, explain why duplicates matter |
+| 2 | Ratios, distributions, units, feature vectors, uncertainty, spatial grids | Compute one per-90 rate, one attempt share and one execution ratio by hand; contrast unknown vs zero |
+| 3 | Distance, normalization, weights, neighbours, rank metrics, blind evaluation | Manually compare toy vectors, show symmetry and separate execution; evaluate a few held-out examples |
+| 4 | Role modelling, clustering, regression, confounding and leakage | Interpret multiple role affinities and context-adjusted vs observed outputs |
+| 5 | React state, JSON/API, SQL/storage, accessibility, Git small commits | Trace one player search through its evidence to the screen |
+| 6–7 | Time-series, tracking, uncertainty, train/test splits, NMF/ML, deep representations | Compare baseline to learned model on held-out data, interpret failure cases |
+| 8 | Reproducible deployment, security, monitoring and recovery | Run tests and inspect review/rollback plan |
 
-Teaching rhythm: explain the football problem → explain the maths/CS from first principles → sketch the input/output → implement a tiny step → test and interpret failure cases → review a commit. The owner should understand each layer, not just copy code.
+For each task: football problem → plain-language concept → toy example/math → tiny implementation → test → review result and code/Git change. Stop for the owner's questions. Don't instruct them to blindly execute code, merge or push. No new code until Phase 0 gate.
 
-## 7. Decision log and immediate next step
+## 6. Immediate next activity
 
-- 2026-12-27: Agreed to preserve existing repository; begin a separate Python analytics module and defer redesign. Player profile, similarity, scouting and development are separate pillars. Style-first comparison, observed versus projected ability, and contextual uncertainty are foundational.
-- 2026-12-27: Implemented 1A as a synthetic-only feature pipeline using Python's standard library. Counts chosen as a limited starting sample, not the final football ontology. See [lesson 1](player_dna_lesson_01.md).
-- Next: review lesson 1; audit data availability and select an authorized first dataset. Do not pick real-world role weights, similarity metrics or a production UI until the evidence requirements are established.
+1. Review this design and [architecture](ARCHITECTURE_V1.md) before implementation. Discuss only one chunk at a time.
+2. Establish actual source URL, acquisition method, release and permissions for the raw files (inventory alone is not provenance). Compare potential duplicates using hashes and header/schema inspection. Do not send or publish raw data without rights.
+3. Verify the first documented open event dataset, companion table licenses and actual competition/season coverage. Choose the first bounded research dataset together. Then write the first adapter and test with one match or tiny synthetic equivalent.
 
-Update this document when new ideas arise or tests invalidate an assumption. Keep historical decisions and explicit reasons; do not silently alter past scores.
+Keep decision log and research register updated after every reviewed milestone. Protect the owner's existing work. A rigorous roadmap reduces rework but cannot eliminate it; learning and research will legitimately revise assumptions.

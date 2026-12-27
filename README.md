@@ -4,9 +4,11 @@ An experimental football analytics project focused on footballing identity rathe
 
 ## Project status
 
-**Player DNA milestone 1A** — initial Python feature extraction is implemented and tested using fictional data. No real-player similarity rankings are available yet. The existing React frontend is still a scaffold, not the finished application.
+**Phase 0 — architecture and source audit.** The owner's unpublished local Version 0 prototype has been reviewed; the public repository retains the original React scaffold and tested synthetic Python lesson. Real-data validation and implementation are paused until data provenance, methodology and first milestone scope are agreed.
 
-- [Detailed product and technical roadmap](docs/ROADMAP.md) — vision, milestones, acceptance gates, data strategy, architecture and learning path.
+- [Detailed product and technical roadmap](docs/ROADMAP.md) — revised milestones, learning path and acceptance gates.
+- [Architecture and research design v1](docs/ARCHITECTURE_V1.md) — domain model, data pipeline, comparison mathematics, validation and proposed technology.
+- [Research and data register](docs/RESEARCH_AND_DATA.md) — research papers, source candidates, rights checks and legacy dataset inventory.
 - [Player DNA lesson 1](docs/player_dna_lesson_01.md) — beginner-friendly walkthrough and practice exercises.
 - [Python analytics code](engine/player_dna.py) and [unit tests](tests/test_player_dna.py).
 
