@@ -6,6 +6,10 @@
 
 This supersedes the initial roadmap after examining the owner's unpublished Antigravity prototype. The original version remains in the Git history at [the first Player DNA commit](https://github.com/karanv4/football-player-comparison/blob/40a5a9e4e1a8d2fb6ec4258dd570fbf0d0742362/docs/ROADMAP.md). Original tactical specifications, existing Python lesson and frontend files remain intact. No code changes are part of this design revision.
 
+## Delivery sequence for owner review
+
+See [Player DNA review and prototype contract](PLAYER_DNA_REVIEW.md) and the [candidate catalogue](PLAYER_DNA_CATALOGUE.md). The technical phases below describe dependencies for real claims. Delivery will be in complete experiences. After planning feedback, build one self-contained fictional Barcelona scenario, then revise it from owner feedback, then build the authorised historical league pilot. No real-data dependency for the fictional exercise. Teach through reverse engineering after the substantial build. The prior England-first and incremental lesson ideas are historical options.
+
 ## 1. Vision
 
 Ultimate goal: understand a squad's tactical demands, identify missing/complementary capabilities and find players at suitable levels for the intended system. Support both tactical fit and squad resilience, with historical team benchmarks as reference cases rather than recipes for winning. See [squad intelligence design](SQUAD_INTELLIGENCE.md). As the enabling foundation, understand a player's footballing identity and discover stylistic relatives across compatible tactical contexts, independent of reputation, goals/assists, age, team status or performance level. Use reliable evidence, explicit feature definitions and uncertainty. Support profiles, transparent similarity search, scouting/feature-specific analogues and historical player versions, then validated development research. For long-term public or commercial release, establish usage rights, privacy and independent methodological validation.
@@ -122,7 +126,7 @@ Status markers indicate scope only; phases may iterate. No calendar deadlines or
 
 | Decision | Current recommendation | Status |
 | --- | --- | --- |
-| First corpus | Historical La Liga 2017/18 Wyscout research corpus candidate, Barcelona as first case and full league reference. StatsBomb historic Barcelona data as potential later benchmark (selected Messi matches, not guaranteed full league). | Pending source/license/sample audit and owner agreement |
+| First corpus | Historical La Liga 2017/18 Wyscout research corpus candidate, Barcelona as first case and full league reference. Also audit the separate StatsBomb 2015/16 five-league release for La Liga. Keep the Messi-specific archive separate. | Pending source/license/sample audit and owner agreement |
 | Old prototype | Keep private/adapt only verified parts after safe integration; never overwrite local files. | Agreed direction; merge strategy pending |
 | Feature families | Style, execution, role, physical, risk proxy, context; first stage only measured supported subset. | Proposed contract |
 | Similarity | Symmetric style-first grouped Manhattan baseline, directional replacement separate. | Provisional pending baseline tests |
@@ -148,12 +152,8 @@ Design choices are recorded as hypotheses not irreversible commitments. Change a
 | 6–7 | Time-series, tracking, uncertainty, train/test splits, NMF/ML, deep representations | Compare baseline to learned model on held-out data, interpret failure cases |
 | 8 | Reproducible deployment, security, monitoring and recovery | Run tests and inspect review/rollback plan |
 
-For each task: football problem → plain-language concept → toy example/math → tiny implementation → test → review result and code/Git change. Stop for the owner's questions. Don't instruct them to blindly execute code, merge or push. No new code until Phase 0 gate.
+Use these exercises as an optional guide after delivery. Trace a recommendation back to inputs, formulas, tests and code. The owner reviews football and product decisions without copying code or running terminal fragments.
 
 ## 6. Immediate next activity
 
-1. Review this design and [architecture](ARCHITECTURE_V1.md) before implementation. Discuss only one chunk at a time.
-2. Establish actual source URL, acquisition method, release and permissions for the raw files (inventory alone is not provenance). Compare potential duplicates using hashes and header/schema inspection. Do not send or publish raw data without rights.
-3. Verify the first documented open event dataset, companion table licenses and actual competition/season coverage. Choose the first bounded research dataset (proposed historical Barcelona and La Liga) together. Review a fictional tactical and squad gap example before implementation. Then write the first adapter and test with one match or tiny synthetic equivalent.
-
-Keep decision log and research register updated after every reviewed milestone. Protect the owner's existing work. A rigorous roadmap reduces rework but cannot eliminate it; learning and research will legitimately revise assumptions.
+Review the [fictional squad scenario](PLAYER_DNA_REVIEW.md) and collect feedback on the trade-offs before building the demo. For the real-data pilot, verify candidate terms, coverage and feature support. Preserve the local prototype independently. Do not require the legacy files if the pilot can use a separate authorised source.
