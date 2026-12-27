@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_id": "openfootball-football-json",
+  "repository": "openfootball/football.json",
+  "commit": "d2e7f3a19cc33c927bc094a6206e6251475cfa20",
+  "reviewed_on": "2026-12-28",
+  "license": "CC0-1.0",
+  "scope": "Spain men's Primera Division fixtures and scores only",
+  "admission": "fixture-context-only",
+  "artifacts": {
+    "LICENSE.md": {
+      "git_blob_sha1": "670154e3538863b2d9891fd5483160fbdfc89164",
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "bytes": 6555
+    },
+    "2024-25/es.1.json": {
+      "git_blob_sha1": "775505b9e30785ecca8a9070345cecaf1bc03660",
+      "sha256": "3434ca36516f4d348271d38e03162600b9f2e0c8ed468b742f283b7d68d07b33",
+      "bytes": 109274
+    },
+    "2025-26/es.1.json": {
+      "git_blob_sha1": "ca95ceb8861f8f1ae876eb066e71148ff773425b",
+      "sha256": "b40397d8e62c640138548d57a1a9f76150549213d2a07fcbbb90ed0eabc6ccea",
+      "bytes": 108642
+    },
+    "2026-27/es.1.json": {
+      "git_blob_sha1": "daf0d8a5ff04578b06ca32927bfcb6609e50797c",
+      "sha256": "4b1a9906e3f2b279a1f25497a38f2f58e21ec19ea726b882fa646da7c07bc0e0",
+      "bytes": 50771
+    }
+  }
+}
