@@ -57,3 +57,7 @@ npm run build
 - [Archetype weight matrix](docs/archetype_weight_matrix.md)
 
 These design documents are valuable starting hypotheses. The new roadmap describes how we will validate and evolve them; the proposed weights are not yet verified scouting estimates.
+
+## Resume from milestone 03 (30 December 2026)
+
+The interrupted session's published branch was recovered and the existing 59 tests rerun. The next acquisition gate is implemented in [milestone 03](docs/ENGINE_MILESTONE_03.md): bounded, private 2024/25 La Liga player-statistics sample audit. This adds 22 synthetic tests (81 total). Real player evidence and rankings remain gated. If you choose the no-cost API-Football account and confirm quota and terms, double-click `tools/Run-Free-Player-Audit.cmd` on Windows from a separate download of the review branch. No merge into an existing local checkout required. The hidden key stays local; only a permitted aggregate audit summary should be shared.
