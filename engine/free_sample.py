@@ -14,6 +14,7 @@ import getpass
 import json
 from pathlib import Path
 import re
+import warnings
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 
@@ -274,6 +275,88 @@ def assemble(schedule, player_responses):
     }
 
 
+# Only display fixed, locally defined diagnostics, never provider error text,
+# exception reprs, response bodies, filenames, request headers or API keys.
+_SAFE_REASONS = frozenset((
+    "invalid API key", "confirm free plan, quota and permitted use first",
+    "use an interactive local terminal for hidden key entry",
+    "request outside the bounded free sample scope",
+    "unexpected response URL", "provider unavailable; stopped without retry",
+    "provider response too large", "invalid provider JSON; no body printed",
+    "invalid provider response envelope", "provider reported an error; verify free plan/season in dashboard",
+    "provider response list absent", "invalid league object", "invalid league seasons list",
+    "duplicate requested league-season", "invalid coverage object", "invalid fixture coverage object",
+    "provider error; stopped (no raw response printed)", "unexpected endpoint response",
+    "response does not match requested scope", "invalid pagination",
+    "unexpected pagination; bounded audit stopped", "invalid response count", "invalid response row",
+    "fixture outside target league-season", "duplicate schedule fixture",
+    "non-completed fixture in FT response", "invalid fixture date", "fixture date outside 2024/25",
+    "invalid team label", "inconsistent provider team label", "duplicate fixture team",
+    "Barcelona provider identity unconfirmed", "not enough diverse completed fixtures",
+    "sample must contain both teams", "sample team identity mismatch", "empty player response for team",
+    "duplicate player within fixture", "expected one match-statistics record per player",
+    "invalid statistic group", "sample must cover exactly the selected fixtures",
+    "offline bundle too large", "invalid sample fixture ID",
+    *("invalid " + field + " object" for field in ("provider response", "response parameters",
+       "paging", "league", "fixture", "status", "teams", "team", "player", "player row", "statistics",
+       "offline bundle", "samples")),
+    *("invalid " + field + " identifier" for field in ("fixture", "team", "sample team", "player")),
+    *("invalid coverage flag " + field for field in ("events", "lineups", "statistics_fixtures",
+       "statistics_players", "players")),
+))
+
+
+class ProviderReportedError(FixtureError):
+    """Provider returned errors in JSON. Summarize only known key categories."""
+    def __init__(self, errors):
+        recognized = set()
+        if isinstance(errors, dict):
+            for key in errors:
+                category = {
+                    "token": "authentication", "key": "authentication",
+                    "api_key": "authentication", "apikey": "authentication",
+                    "requests": "quota", "ratelimit": "quota",
+                    "plan": "plan restriction", "subscription": "plan restriction",
+                    "season": "season restriction", "access": "access restriction",
+                    "parameter": "request parameter", "parameters": "request parameter",
+                }.get(key.lower()) if isinstance(key, str) else None
+                if category:
+                    recognized.add(category)
+        self.categories = tuple(sorted(recognized))
+        super().__init__("provider rejected request")
+
+
+def safe_reason(error):
+    if isinstance(error, ProviderReportedError):
+        categories = ", ".join(error.categories) or "unclassified rejection"
+        return "Provider reported an error (" + categories + "). Check the dashboard."
+    if isinstance(error, FixtureError):
+        msg = str(error)
+        if msg in _SAFE_REASONS or re.fullmatch(r"provider HTTP [1-5][0-9]{2}; stopped without retry", msg):
+            return msg
+    if isinstance(error, KeyboardInterrupt):
+        return "Audit cancelled."
+    if isinstance(error, (EOFError, getpass.GetPassWarning)):
+        return "Hidden key entry unavailable. Open the launcher in a normal Windows console."
+    if isinstance(error, OSError):
+        return "Local input/output failed."
+    return "Unrecognized evidence or response shape; raw error withheld."
+
+
+class AuditStopped(FixtureError):
+    def __init__(self, stage, calls, cause):
+        self.stage = stage
+        self.calls = calls
+        self.reason = safe_reason(cause)
+        super().__init__(self.reason)
+
+
+def check_provider_errors(document):
+    if isinstance(document, dict) and document.get("errors"):
+        raise ProviderReportedError(document["errors"])
+    return document
+
+
 class Client:
     """One explicitly bounded local session; no retry, redirects or persistence."""
     def __init__(self, secret):
@@ -310,19 +393,26 @@ class Client:
 
 
 def run_live(client):
-    coverage = inspect_coverage(client.get(BASE+"/leagues?id=140&season=2024"))
-    if coverage.get("fixtures", {}).get("statistics_players") is not True:
-        return {"status": "player_statistics_not_confirmed", "coverage": coverage, "requests": client.calls,
-                "real_player_rankings_enabled": False}
-    schedule = client.get(BASE+"/fixtures?league=140&season=2024&status=FT")
-    selections, _ = select_fixtures(schedule)
-    # Fail fast; do not request subsequent matches after malformed evidence.
-    samples = {}
-    for match in selections:
-        body = client.get(BASE+f"/fixtures/players?fixture={match.fixture}")
-        audit_match(body, match)
-        samples[match.fixture] = body
-    return {**assemble(schedule, samples), "requests": client.calls, "coverage": coverage}
+    stage = "1/3 league and player-statistics coverage"
+    try:
+        coverage = inspect_coverage(check_provider_errors(client.get(BASE+"/leagues?id=140&season=2024")))
+        if coverage.get("fixtures", {}).get("statistics_players") is not True:
+            return {"status": "player_statistics_not_confirmed", "coverage": coverage, "requests": client.calls,
+                    "real_player_rankings_enabled": False}
+        stage = "2/3 completed 2024/25 La Liga fixture list"
+        schedule = check_provider_errors(client.get(BASE+"/fixtures?league=140&season=2024&status=FT"))
+        selections, _ = select_fixtures(schedule)
+        # Fail fast; do not request subsequent matches after malformed evidence.
+        samples = {}
+        for number, match in enumerate(selections, start=1):
+            stage = f"3/3 player-statistics sample {number}/3"
+            body = check_provider_errors(client.get(BASE+f"/fixtures/players?fixture={match.fixture}"))
+            audit_match(body, match)
+            samples[match.fixture] = body
+        stage = "final aggregate audit"
+        return {**assemble(schedule, samples), "requests": client.calls, "coverage": coverage}
+    except (FixtureError, OSError, EOFError, KeyboardInterrupt) as exc:
+        raise AuditStopped(stage, client.calls, exc) from None
 
 
 def run_offline(path):
@@ -351,17 +441,24 @@ def main(argv=None):
         if args.request:
             if not args.confirm_free:
                 raise FixtureError("confirm free plan, quota and permitted use first")
-            # getpass may otherwise fall back to echoed input on noninteractive terminals.
+            # Never fall back to echoed key input if hidden input fails.
             import sys
             if not sys.stdin.isatty():
                 raise FixtureError("use an interactive local terminal for hidden key entry")
-            result = run_live(Client(getpass.getpass("API key (hidden, not saved): ")))
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", getpass.GetPassWarning)
+                secret = getpass.getpass("API key (hidden, not saved): ")
+            result = run_live(Client(secret))
         else:
             result = run_offline(args.sample_json)
         print(json.dumps(result, indent=2, allow_nan=False))
-    except (FixtureError, OSError, EOFError, KeyboardInterrupt):
-        # Avoid arbitrary strings from provider or user files in console output.
-        parser.exit(2, "Sample audit stopped: invalid/unavailable evidence or unconfirmed free authorization. No retry or raw response saved.\n")
+    except AuditStopped as exc:
+        parser.exit(2, f"Sample audit stopped at: {exc.stage}\n"
+                       f"Requests attempted: {exc.calls} / {MAX_REQUESTS}\n"
+                       f"Reason: {exc.reason}\nNo automatic retry, key or raw response saved.\n")
+    except (FixtureError, OSError, EOFError, KeyboardInterrupt, getpass.GetPassWarning) as exc:
+        parser.exit(2, f"Sample audit stopped before live requests or during offline inspection.\n"
+                       f"Reason: {safe_reason(exc)}\nNo automatic retry, key or raw response saved.\n")
 
 
 if __name__ == "__main__":

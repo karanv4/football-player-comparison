@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 
 from engine.fixtures import FixtureError
 from engine.free_sample import (
-    BASE, Client, Match, assemble, audit_match, run_live, run_offline, select_fixtures
+    BASE, Client, Match, AuditStopped, ProviderReportedError, safe_reason, main, assemble, audit_match, run_live, run_offline, select_fixtures
 )
 from test_free_coverage import example
 
@@ -201,6 +201,75 @@ class SampleTest(unittest.TestCase):
             c.calls=5
             with self.assertRaises(FixtureError):c.get(BASE+"/fixtures/players?fixture=1")
             maker.return_value.open.assert_not_called()
+
+
+    def test_provider_auth_error_reports_stage_only(self):
+        c=MagicMock()
+        c.calls=1
+        c.get.return_value={"errors":{"token":"SECRET_KEY_FROM_PROVIDER", "SECRET_UNKNOWN_KEY":"SECRET_VALUE"}}
+        with self.assertRaises(AuditStopped) as exc:
+            run_live(c)
+        self.assertEqual(exc.exception.stage,"1/3 league and player-statistics coverage")
+        self.assertEqual(exc.exception.calls,1)
+        self.assertIn("authentication",exc.exception.reason)
+        self.assertNotIn("SECRET",exc.exception.reason)
+        self.assertEqual(c.get.call_count,1)
+
+    def test_fixture_error_has_stage_and_fixed_reason(self):
+        c=MagicMock()
+        c.calls=2
+        s=schedule()
+        s["response"][0]["league"]["season"]=2025
+        c.get.side_effect=[example(),s]
+        with self.assertRaises(AuditStopped) as exc:
+            run_live(c)
+        self.assertEqual(exc.exception.stage,"2/3 completed 2024/25 La Liga fixture list")
+        self.assertEqual(exc.exception.reason,"fixture outside target league-season")
+        self.assertEqual(c.get.call_count,2)
+
+    def test_player_sample_error_has_index_and_call_count(self):
+        c=MagicMock()
+        c.calls=3
+        s,rows=bundle()
+        bad=deepcopy(rows[1])
+        bad["response"]=[]
+        c.get.side_effect=[example(),s,bad]
+        with self.assertRaises(AuditStopped) as exc:
+            run_live(c)
+        self.assertEqual(exc.exception.stage,"3/3 player-statistics sample 1/3")
+        self.assertEqual(exc.exception.calls,3)
+        self.assertEqual(exc.exception.reason,"invalid response count")
+
+    def test_unknown_errors_never_reflected(self):
+        self.assertNotIn("PRIVATE",safe_reason(FixtureError("PRIVATE_KEY")))
+        self.assertNotIn("PRIVATE",safe_reason(OSError("PRIVATE_PATH")))
+        self.assertNotIn("PRIVATE",safe_reason(ProviderReportedError({"PRIVATE_KEY":"PRIVATE_VALUE"})))
+
+    def test_http_reason_is_numeric_only(self):
+        self.assertIn("403",safe_reason(FixtureError("provider HTTP 403; stopped without retry")))
+        self.assertNotIn("PRIVATE",safe_reason(FixtureError("provider HTTP 403; stopped without retry PRIVATE")))
+
+    def test_hidden_input_empty_key_reports_pre_request(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        with patch("sys.stdin.isatty",return_value=True), patch("engine.free_sample.getpass.getpass",return_value=""), redirect_stderr(StringIO()) as stderr:
+            with self.assertRaises(SystemExit) as exc:
+                main(["--request","--confirm-free"])
+        self.assertEqual(exc.exception.code,2)
+        self.assertIn("invalid API key",stderr.getvalue())
+        self.assertIn("before live requests",stderr.getvalue())
+
+    def test_cli_diagnostic_does_not_print_secret(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        err=AuditStopped("1/3 league and player-statistics coverage",1,ProviderReportedError({"plan":"PRIVATE_KEY"}))
+        with patch("sys.stdin.isatty",return_value=True), patch("engine.free_sample.getpass.getpass",return_value="PRIVATE_KEY"), patch("engine.free_sample.run_live",side_effect=err), redirect_stderr(StringIO()) as stderr:
+            with self.assertRaises(SystemExit):
+                main(["--request","--confirm-free"])
+        report=stderr.getvalue()
+        self.assertIn("Requests attempted: 1 / 5",report)
+        self.assertIn("plan restriction",report)
+        self.assertNotIn("PRIVATE_KEY",report)
 
 if __name__=="__main__":
     unittest.main()
