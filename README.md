@@ -61,3 +61,7 @@ These design documents are valuable starting hypotheses. The new roadmap describ
 ## Resume from milestone 03 (30 December 2026)
 
 The interrupted session's published branch was recovered and the existing 59 tests rerun. The next acquisition gate is implemented in [milestone 03](docs/ENGINE_MILESTONE_03.md): bounded, private 2024/25 La Liga player-statistics sample audit. This adds 22 synthetic tests (81 total). Real player evidence and rankings remain gated. If you choose the no-cost API-Football account and confirm quota and terms, double-click `tools/Run-Free-Player-Audit.cmd` on Windows from a separate download of the review branch. No merge into an existing local checkout required. The hidden key stays local; only a permitted aggregate audit summary should be shared.
+
+## Milestone 04 — sample interpretation (30 December 2026)
+
+The owner completed the first private player aggregate audit. Run the new [field interpretation check](docs/ENGINE_MILESTONE_04.md) in a separate checkout using `tools/Run-Free-Semantic-Audit.cmd` only after confirming free access, four requests remaining and permission to retain/share the diagnostic summary. A small JSON report is saved in the ignored local reports directory; raw records and credentials are never saved. No real player ranking or source admission yet.

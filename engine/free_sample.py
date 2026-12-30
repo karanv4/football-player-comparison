@@ -297,6 +297,12 @@ _SAFE_REASONS = frozenset((
     "duplicate player within fixture", "expected one match-statistics record per player",
     "invalid statistic group", "sample must cover exactly the selected fixtures",
     "offline bundle too large", "invalid sample fixture ID",
+    "two team records required", "team scope mismatch", "invalid lineup roster",
+    "duplicate lineup player", "invalid lineup membership", "invalid event list",
+    "substitution roster mismatch", "missing team statistics", "invalid or duplicate team statistic",
+    "duplicate player", "single fixture bundle required", "fixture bundle identity mismatch",
+    "embedded player statistics missing", "embedded events missing", "event team mismatch",
+    "required bundled coverage not confirmed",
     *("invalid " + field + " object" for field in ("provider response", "response parameters",
        "paging", "league", "fixture", "status", "teams", "team", "player", "player row", "statistics",
        "offline bundle", "samples")),
@@ -366,12 +372,15 @@ class Client:
         self.calls = 0
         self.opener = build_opener(NoRedirect())
 
-    def get(self, url):
-        valid = (
+    max_requests = MAX_REQUESTS
+
+    def allowed(self, url):
+        return (
             url in (BASE+"/leagues?id=140&season=2024", BASE+"/fixtures?league=140&season=2024&status=FT")
             or re.fullmatch(re.escape(BASE)+r"/fixtures/players\?fixture=[1-9][0-9]*", url)
         )
-        if not valid or self.calls >= MAX_REQUESTS:
+    def get(self, url):
+        if not self.allowed(url) or self.calls >= self.max_requests:
             raise FixtureError("request outside the bounded free sample scope")
         self.calls += 1
         request = Request(url, headers={"x-apisports-key": self._secret, "User-Agent": "APEX-private-audit/0.1"})
