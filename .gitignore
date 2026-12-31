@@ -39,3 +39,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+
+# APEX admitted private data / canonical outputs (never commit raw snapshots)
+/data/apex-private/

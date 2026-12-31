@@ -1,20 +1,24 @@
-# APEX Football Intelligence — development roadmap v3
+# APEX Football Intelligence — development roadmap v3.2
 
-**Revision:** 3.0 · 27 December 2026  
-**Current phase:** 0 — architecture review and source audit (implementation paused).  
-**Authoritative companion designs:** [Architecture and mathematical design](ARCHITECTURE_V1.md) · [Research and data register](RESEARCH_AND_DATA.md) · [Squad intelligence design](SQUAD_INTELLIGENCE.md)
+**Revision:** 3.2 · 28 December 2026  
+**Current phase:** 1 — admitted fixture pipeline implemented, player-level source admission in progress. **Owner-approved budget: ₹0; no paid trials, services or subscriptions.**  
+**Authoritative companion designs:** [Architecture and mathematical design](ARCHITECTURE_V1.md) · [Research and data register](RESEARCH_AND_DATA.md) · [Squad intelligence design](SQUAD_INTELLIGENCE.md) · [Master blueprint](APEX_MASTER_BLUEPRINT.md) · [Recent-first data decision](RECENT_DATA_SOURCE_DECISION.md)
 
-This supersedes the initial roadmap after examining the owner's unpublished Antigravity prototype. The original version remains in the Git history at [the first Player DNA commit](https://github.com/karanv4/football-player-comparison/blob/40a5a9e4e1a8d2fb6ec4258dd570fbf0d0742362/docs/ROADMAP.md). Original tactical specifications, existing Python lesson and frontend files remain intact. No code changes are part of this design revision.
+This supersedes the initial roadmap after examining the owner's unpublished Antigravity prototype. The original version remains in the Git history at [the first Player DNA commit](https://github.com/karanv4/football-player-comparison/blob/40a5a9e4e1a8d2fb6ec4258dd570fbf0d0742362/docs/ROADMAP.md). Original tactical specifications, existing Python lesson and frontend files remain intact. The separate review branch now has the first fixture pipeline; original scaffold and player logic remain unchanged.
+
+## Recent-first data decision (28 December 2026)
+
+Owner confirmed current FC Barcelona as the first and only deep team; broader players are a candidate pool. Prioritize **24/25** La Liga full-season source admission, **25/26** temporal evaluation and **26/27** latest verified dossier and partial-season evidence. The [source decision](RECENT_DATA_SOURCE_DECISION.md) records all three seasons, data tiers, exact rights/sample gates, no-cost options and conditional paid APIs. 2015/16 StatsBomb / 2017/18 Wyscout are optional research fallbacks, not the first product or prerequisite. Recent fixture ingestion is complete for the pinned OpenFootball snapshot ([milestone 02](ENGINE_MILESTONE_02.md)), not player data. 24/25 and 25/26 each 380 scored fixtures; 26/27 69 scores of 170 due schedule rows, latest 20 Sep 2026. Current Barcelona facts recorded independently ([dossier](BARCELONA_DOSSIER_2026_12_28.md)). Openplay's license names WhoScored/Opta upstream; hold pending authorization. API-Football's own guide permits 24/25 on the 2026 free-plan year range, not 25/26 or 26/27 by default; actual coverage/sample not yet verified. The current team dossier and academy pathway can begin with dated permitted public facts and clearly labelled scenarios while event coverage is checked. The older design files are not rewritten as if their historical-first choice remains active.
 
 ## Delivery sequence for owner review
 
-See [Player DNA review and prototype contract](PLAYER_DNA_REVIEW.md) and the [candidate catalogue](PLAYER_DNA_CATALOGUE.md). The technical phases below describe dependencies for real claims. Delivery will be in complete experiences. After planning feedback, build one self-contained fictional Barcelona scenario, then revise it from owner feedback, then build the authorised historical league pilot. No real-data dependency for the fictional exercise. Teach through reverse engineering after the substantial build. The prior England-first and incremental lesson ideas are historical options.
+See [Player DNA review and prototype contract](PLAYER_DNA_REVIEW.md) and the [candidate catalogue](PLAYER_DNA_CATALOGUE.md). The technical phases below describe dependencies for real claims. Delivery will be in complete experiences. After planning feedback, build one self-contained fictional Barcelona scenario, then revise it from owner feedback, then build the authorized recent league pilot, with current Barcelona dossier and role evidence in parallel. No real-data dependency for the fictional exercise. Teach through reverse engineering after the substantial build. The prior England-first and incremental lesson ideas are historical options.
 
 ## 1. Vision
 
 Ultimate goal: understand a squad's tactical demands, identify missing/complementary capabilities and find players at suitable levels for the intended system. Support both tactical fit and squad resilience, with historical team benchmarks as reference cases rather than recipes for winning. See [squad intelligence design](SQUAD_INTELLIGENCE.md). As the enabling foundation, understand a player's footballing identity and discover stylistic relatives across compatible tactical contexts, independent of reputation, goals/assists, age, team status or performance level. Use reliable evidence, explicit feature definitions and uncertainty. Support profiles, transparent similarity search, scouting/feature-specific analogues and historical player versions, then validated development research. For long-term public or commercial release, establish usage rights, privacy and independent methodological validation.
 
-A research MVP is not a production scouting tool. First prove a narrow, historically documented, adult, single-competition task. A complete current multi-league database, physical tracking, youth forecasting and advanced deep learning are not prerequisites.
+A research MVP is not a production scouting tool. First prove a narrow, dated, adult, single-competition task in a recent season. A complete current multi-league database, physical tracking, youth forecasting and advanced deep learning are not prerequisites.
 
 ## 2. Snapshot of current progress
 
@@ -41,14 +45,19 @@ Status markers indicate scope only; phases may iterate. No calendar deadlines or
 - [x] Research event-based style representation, action value, dynamic roles, standardization, held-out validation and data candidates.
 - [x] Draft the architecture, data model, comparison contract, source register and roadmap.
 - [x] Record owner's original squad-building vision, both completeness/system fit and historical benchmarking; research role identification, dynamic formations and player complementarity.
-- [ ] Agree a first Barcelona historical case, sketch one analyst-authored tactical preset and fictional gap example; confirm requirements and level definitions remain hypotheses.
+- [x] Agree recent-first Barcelona focus (24/25 first complete season preferred; 25/26 temporal validation; 26/27 current squad target).
+- [ ] Sketch one analyst-authored, dated tactical preset and fictional gap example; validate requirements and coach/roster facts; define academy pathway evidence and safeguards.
 - [ ] Owner reviews and agrees scope, provisional decisions, data-source candidate and evidence rules; record disagreements and unresolved trade-offs.
 - [ ] Inventory existing raw data paths, SHA-256, column headers and provenance/licensing; inspect duplicate Arsenal candidate, source IDs, grain and season coverage, not just file sizes.
-- [ ] Verify candidate open source release, each needed table's rights and attribution; select a complete adult league season (Spanish first division 2017/18 Wyscout research corpus proposed for Barcelona and league references; exact release and owner approval pending). Prepare manifest and source selection justification; confirm data volume, sample sizes, compute, core style features possible. If candidate fails, use alternate source rather than invent data.
+- [x] Research 24/25, 25/26, 26/27 source leads and their declared access, rights and feature tiers; see [ADR-001](RECENT_DATA_SOURCE_DECISION.md).
+- [x] Admit and verify the pinned CC0 OpenFootball fixture source across all three seasons (schedule/result only); grade current completeness accurately. Record strict budget ₹0 and source-specific constraints.
+- [ ] Admit authorized player-level evidence only: Openplay remains held (WhoScored/Opta upstream rights); 11footy held (upstream rights/actual rows); candidate API-Football 24/25 free aggregate coverage probe or alternative free source, exact season/field/rights check. No paid plan or trial. Confirm one first adult La Liga season, sample quality, volume, feature coverage, manifest, rights and attribution; if 24/25 is inaccessible prefer an eligible 25/26 or 26/27 scoped baseline rather than inventing data.
 - [ ] Reconcile Git local/remote on a safe backup, create a non-destructive integration workflow and data exclusions before any publication. Keep Version 0 as offline baseline and original docs/history as decision records.
 - **Exit gate:** written review/decision ledger, verified first dataset and allowed use, explicit planned features, no unapproved data/code disclosure; implementation scope agreed.
 
 ### Phase 1 — Reliable data pipeline (first implementation)
+
+- [x] Build and run the recent schedule/result fixture adapter, pinned license/checksums and dated coverage report; add free 24/25 league metadata coverage probe (mock-tested only, no live credentials) and 29 new regression tests, 59 overall passing. Real player-event/aggregate adapter remains gated.
 
 - [ ] Set up local Python virtual environment and pinned dependencies only as needed, and a repeatable command; confirm work on Windows. Commit synthetic fixtures, not restricted source data.
 - [ ] Build one adapter, canonical IDs and immutable source snapshots with manifest. Store original record identifiers and raw/canonical units. Implement identities, transfer/club spells, time/appearances, nominal position provenance, coordinate orientation and phase; use unknown for unreliable positions.
@@ -59,7 +68,7 @@ Status markers indicate scope only; phases may iterate. No calendar deadlines or
 ### Phase 2 — Scientific Player DNA baseline
 
 - [ ] Review the existing synthetic lesson; map each usable feature to explicit provider definitions. Adopt small measured attempt frequencies, shares, open-play spatial action distributions and separate execution rates, with no unsupported off-ball/athletic risk claims.
-- [ ] Build player-season and disjoint match windows; preserve minutes/exposure and role/club context. Keep raw observations, feature statuses, denominator, evidence, confidence and reference IDs. Show physical and unavailable data honestly.
+- [ ] Build player-season and disjoint match windows; preserve minutes/exposure and role/club context. Start 24/25 if admitted; freeze feature definitions/reference before independent 25/26 temporal evaluation; keep current 26/27 partial-season snapshot separate and versioned. Keep raw observations, feature statuses, denominator, evidence, confidence and reference IDs. Show physical and unavailable data honestly.
 - [ ] Fit shared reference transforms on declared reference/training cohort; robust scaling/rank alternatives tested. Within-position percentiles only for context display. Evaluate exposure choices, nulls/zeros, low support and redundant/correlated metrics, group-level feature importance.
 - [ ] Produce a limited reproducible set of real profiles, generate feature dictionary, coverage report and example explanations. Review with owner; trace a feature from actual records through formula to output.
 - **Exit gate:** exact, auditable feature arithmetic; no outcome in default style features, no hard-coded reputation/position roster, no fake tracking metrics, schema/reference validated. Meaning of each feature accepted.
@@ -82,7 +91,7 @@ Status markers indicate scope only; phases may iterate. No calendar deadlines or
 
 ### Phase 4B — Team and squad intelligence pilot (after validated Player DNA and role evidence)
 
-- [ ] Add as-of squad snapshot, coach tenure, versioned team style and intended tactical preset contracts. Study phase-specific demands and uncertainty, supported on-ball subset first; do not invent off-ball behaviour.
+- [ ] Add as-of squad snapshot, coach tenure, versioned team style and intended tactical preset contracts. Start dated 26/27 Barcelona squad/manager evidence independently from prior season player features; add Barça Atlètic and academy pathway workflow with permission/safeguards, no youth ratings or unverified depth claims. Study phase-specific demands and uncertainty, supported on-ball subset first; do not invent off-ball behaviour.
 - [x] Document [recruitment philosophy, comparison rules and fictional scenarios](RECRUITMENT.md). Player DNA vocabulary accepted in principle. Measurements still need validation.
 - [ ] Implement the fictional Barcelona scenarios and then verify real-world role demands. Separate squad depth, execution level and complementarity. Implement feasible slot assignment and scenario-based gap coverage; account for versatile players without double-counting. Compare an internal reassignment with an added/replaced player. Return unknowns rather than absent capability when data lacking.
 - [ ] Build directional recruitment query by gap, task-specific level target and explicit constraints, shortlist alternatives using same league reference, show profile vs level vs incremental coverage separately. No global team rating or claims about transfer impact. Explain which requirements are not measurable.
@@ -127,13 +136,13 @@ Status markers indicate scope only; phases may iterate. No calendar deadlines or
 
 | Decision | Current recommendation | Status |
 | --- | --- | --- |
-| First corpus | Historical La Liga 2017/18 Wyscout research corpus candidate, Barcelona as first case and full league reference. Also audit the separate StatsBomb 2015/16 five-league release for La Liga. Keep the Messi-specific archive separate. | Pending source/license/sample audit and owner agreement |
+| First corpus | Prefer 24/25 recent La Liga, validate 25/26, update 26/27 as-of; one FC Barcelona dossier. Openfootball fixtures, openplay event lead, 11footy supplement and API aggregate bridge; [ADR-001](RECENT_DATA_SOURCE_DECISION.md). Older data optional engineering fixture only. | Owner recent-first direction accepted; source/license/sample audit pending |
 | Old prototype | Keep private/adapt only verified parts after safe integration; never overwrite local files. | Agreed direction; merge strategy pending |
 | Feature families | Style, execution, role, physical, risk proxy, context; first stage only measured supported subset. | Proposed contract |
 | Similarity | Symmetric style-first grouped Manhattan baseline, directional replacement separate. | Provisional pending baseline tests |
 | Thresholds | Support/coverage thresholds transparent and reviewed per source; starting example 70% weighted compatible coverage, no mandatory validation metric target until benchmark defined. | Not validated |
 | Tech stack | Local Python + existing React, static outputs, data/ML/API technologies introduced later. | Proposed, reversible |
-| Product scope | Squad-building is ultimate objective; first private historical case after Player DNA, no live transfer claims, youth projections or commercial deployment. | Owner vision recorded; pilot scope pending |
+| Product scope | Squad-building is ultimate objective; first private recent case after Player DNA, current dated Barcelona focus, academy pathway (evidence only), no speculative transfer claims, youth projections or commercial deployment. | Owner vision recorded; pilot scope pending |
 | Tactical requirements | Analyst-authored explicit presets and evidence; separate observed system from desired. | Proposed |
 | Squad gap / retrieval | Feasible role assignment + supported marginal coverage, task-specific level and uncertainty separate; no predicted causal improvement. | Proposed, testing and expert review pending |
 
@@ -157,4 +166,4 @@ Use these exercises as an optional guide after delivery. Trace a recommendation 
 
 ## 6. Immediate next activity
 
-Use the [recruitment brief](RECRUITMENT.md) and [fictional squad scenarios](PLAYER_DNA_REVIEW.md) as the basis for the small demo. Review the complete interaction before expanding coverage. For the real-data pilot, verify candidate terms, coverage and feature support. Preserve the local prototype independently. Do not require the legacy files if the pilot can use a separate authorised source.
+Use the [recruitment brief](RECRUITMENT.md) and [fictional squad scenarios](PLAYER_DNA_REVIEW.md) as the basis for the small demo. Review the complete interaction before expanding coverage. For the real-data pilot, follow [milestone 02](ENGINE_MILESTONE_02.md) and [recent-first acquisition gate](RECENT_DATA_SOURCE_DECISION.md). Strict free only. First probe the verified advertised free 24/25 API coverage if owner elects a free account and confirms terms; validate actual player-match samples before adapting the engine. Do not download Openplay/11footy player files absent permission. Current 26/27 source staleness remains explicit. First establish a dated current Barcelona dossier with source references; if advanced data are unavailable, show unknown and use explicitly labelled scenarios. Preserve the local prototype independently. Do not require the legacy files if the pilot can use a separate authorised source.
